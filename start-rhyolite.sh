@@ -25,6 +25,12 @@ mkdir -p "$HERE/run" "$BASE/profiles"
 PIDFILE="$HERE/run/rhyolite.pid"
 LOG="$HERE/run/rhyolite.log"
 PACKNAME="$HERE/run/pack"
+KEYFILE="${BASALT_API_KEY_FILE:-$HOME/.basalt-api-key}"
+
+# Expose on the network: `start <pack> --expose` or BASALT_EXPOSE=1.
+# Binds 0.0.0.0 and REQUIRES an api key on /v1/* - never expose this box without one.
+EXPOSE="${BASALT_EXPOSE:-0}"
+for a in "$@"; do [ "$a" = "--expose" ] && EXPOSE=1; done
 
 # CUDA 13 runtime libs: the wheel tree, or the old engine venv if the toolchain venv is gone.
 for d in "$TOOLCHAIN/lib/python3.12/site-packages/nvidia/cu13/lib" \
@@ -36,7 +42,6 @@ done
 EXP_TOGGLES="sat_boost=2,head_pf=24,warm_mmap=3,async_mmap_swap=1,async_res_up=1,swap_yield=1,fast_mmap_stage=1,dflash_ple_pf=1,adapt_on_prompt=1,adapt_on_short=1,seed_top=64,seed_cont_keep=0.75,seed_large_top=384,seed_large_tok=256,seed_slow_tok=64,seed_shift_th=0.10,nonblock_swap=1,pipe_swap=1,cache_v2=1,smart_admit=1,once_swaps=0,slow_decay=0.998,slow_w=0.5,cand_slow_w=0.5,prior_w=0.5,cand_prior_w=0.5,slow_admit=1.8,cand_min=1.0,swap_margin=0.5,kv_rescue=1,safe_profile_min_win=2000,dflash_graph=1,ple_async=1,dflash_nvfp4=1,dflash_cb_host=1,dflash_cb_hot=1,dflash_swiglu=1,i8_vhead=1,dflash_head_hi6=1"
 
 FLAGS=(
-  --host 127.0.0.1 --port "$PORT"
   --max-context 262144 --kv int8 --max-running 1
   --vision dynamic
   --vram-reserve-mib 1250
@@ -85,7 +90,18 @@ start() {
     fi
   fi
   cd "$ENGINE" || exit 1
-  setsid nohup "$BIN" serve "$pack" "${FLAGS[@]}" \
+  NET=(--host 127.0.0.1 --port "$PORT")
+  if [ "$EXPOSE" = "1" ]; then
+    if [ ! -s "$KEYFILE" ]; then
+      mkdir -p "$(dirname "$KEYFILE")"
+      ( umask 077; python3 -c 'import secrets;print("sk-basalt-"+secrets.token_urlsafe(32))' > "$KEYFILE" )
+      echo "generated api key: $KEYFILE (0600)"
+    fi
+    chmod 600 "$KEYFILE"
+    NET=(--host 0.0.0.0 --port "$PORT" --api-key-file "$KEYFILE")
+    echo "exposed: http://$(hostname -I | awk '{print $1}'):$PORT/v1  (Bearer key in $KEYFILE)"
+  fi
+  setsid nohup "$BIN" serve "$pack" "${NET[@]}" "${FLAGS[@]}" \
     --expert-profile "$profile" --expert-profile-save "$profile" \
     > "$LOG" 2>&1 < /dev/null &
   echo $! > "$PIDFILE"
