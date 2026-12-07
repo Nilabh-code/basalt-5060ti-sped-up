@@ -39,14 +39,15 @@ Python package beyond the standard library for the bench scripts.
 See `docs/RESULTS.md` for every table and `docs/RHYOLITE.md` for the fork work.
 Short version, same machine, same pack, greedy:
 
-| | stock Basalt 0.7.1 | Rhyolite (this repo's build) |
+| | stock Basalt 0.7.1 | Rhyolite + GPU OC (now running) |
 |---|---:|---:|
-| counting, 400 tok | 258 t/s | **338 t/s** (+31%) |
-| coding, 400 tok | 187 t/s | **241 t/s** (+29%) |
-| reasoning, 400 tok | 223 t/s | **253 t/s** (+13%) |
-| prefill, 13k prompt | 5,530 t/s | 5,700-6,000 t/s |
+| counting, 400 tok | 258 t/s | **378 t/s** (+47%) |
+| reasoning, 400 tok | 223 t/s | **290 t/s** (+30%) |
+| coding, 400 tok | 187 t/s | **258 t/s** (+38%) |
+| long prose, 1,600 tok | - | **195 t/s** |
 | coding suite (16 tasks) | 15/16 | 15/16 |
 | long-horizon composite | 100% | 100% |
+| D2D bandwidth | 351 GB/s | **457 GB/s** |
 | experts in VRAM | 5,248 / 10,240 | **5,998 / 10,240** |
 
 Flag tuning alone on the stock engine is worth ~5% - everything else above comes from

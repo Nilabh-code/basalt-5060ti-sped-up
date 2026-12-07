@@ -22,15 +22,23 @@ coding.
 Same pack (`Qwen4-35B-A3B-NVFP4-Basalt-Uncensored`), same prompts, greedy, engine tok/s
 from the request's own `timings`:
 
-| Task (400 tok) | stock Basalt 0.7.1 | Rhyolite `mmap` | **Rhyolite `max`** |
-|---|---:|---:|---:|
-| counting | 258 | 256 | **334** (+29%) |
-| reasoning | 223 | 183 | **234** (+5%) |
-| coding | 187 | 185 | **241** (+29%) |
-| coding suite (16 tasks) | 15/16 | - | **15/16** |
-| long-horizon composite | 100% | - | **100%** |
-| needle @26k / @77k | hit / hit | - | **hit / hit** |
-| experts in VRAM | 5,248 / 10,240 | - | **5,998 / 10,240** |
+| Task (400 tok) | stock Basalt 0.7.1 | Rhyolite `mmap` | Rhyolite `max` | **+ GPU OC** |
+|---|---:|---:|---:|---:|
+| counting | 258 | 256 | 334 | **378** (412 sampled K=20) |
+| reasoning | 223 | 183 | 234 | **290** |
+| coding | 187 | 185 | 241 | **258** |
+| long prose, 1,600 tok | - | - | - | **195** |
+| coding suite (16 tasks) | 15/16 | - | 15/16 | 15/16 |
+| long-horizon composite | 100% | - | 100% | 100% |
+| needle @26k / @77k | hit / hit | - | hit / hit | hit / hit |
+| experts in VRAM | 5,248 / 10,240 | - | 5,998 / 10,240 | 5,998 / 10,240 |
+| D2D bandwidth | 351 GB/s | - | 351 GB/s | **457 GB/s** (0 bad) |
+
+Overclock applied with `sudo ./kit/apply-gpu-oc.sh`: `POWER_LIMIT_W=198`,
+`GFX_OFFSET_MHZ=350`, `MEM_OFFSET_MHZ=6000` -> NVML reports 16,801 MHz memory under
+load, 2,692-2,737 MHz core, ~33 C idle, 0 Xid errors. The remaining distance to their
+`584.9` headline is draft acceptance on their counting fixture (349/350 = 99.7% vs our
+95.4% on the same idea) - i.e. the fixture, not the machine.
 
 `mmap` mode **lost** on this machine: it leaves ~4,216 experts on the SSD and the
 first-token latency and per-step reads eat the engine gains. `max` mode
