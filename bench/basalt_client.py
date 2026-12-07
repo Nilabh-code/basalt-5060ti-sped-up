@@ -1,21 +1,36 @@
 """Minimal stdlib client for a Basalt (OpenAI-compatible) server."""
-import json, time, urllib.request, urllib.error
+import json, os, time, urllib.request, urllib.error
 
 BASE = "http://127.0.0.1:8080"
+_KEYFILE = os.path.expanduser("~/.basalt-api-key")
+
+
+def _headers(extra=None):
+    h = {"Content-Type": "application/json"}
+    try:
+        key = open(_KEYFILE).read().strip()
+        if key:
+            h["Authorization"] = "Bearer " + key
+    except OSError:
+        pass
+    if extra:
+        h.update(extra)
+    return h
 
 
 def _post(path, body, timeout=3600):
     req = urllib.request.Request(
         BASE + path,
         data=json.dumps(body).encode(),
-        headers={"Content-Type": "application/json"},
+        headers=_headers(),
         method="POST",
     )
     return urllib.request.urlopen(req, timeout=timeout)
 
 
 def get(path, timeout=30):
-    with urllib.request.urlopen(BASE + path, timeout=timeout) as r:
+    with urllib.request.urlopen(urllib.request.Request(BASE + path, headers=_headers()),
+                                timeout=timeout) as r:
         return json.load(r)
 
 

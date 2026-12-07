@@ -1,0 +1,24 @@
+{
+ "bench": "tasks",
+ "label": "i8v-off",
+ "rows": [
+  {
+   "task": "counting",
+   "engine_tok_s": 377.8,
+   "acc": "193/196",
+   "gen": 400
+  },
+  {
+   "task": "reasoning",
+   "engine_tok_s": 279.8,
+   "acc": "162/210",
+   "gen": 400
+  },
+  {
+   "task": "coding",
+   "engine_tok_s": 226.3,
+   "acc": "139/196",
+   "gen": 400
+  }
+ ]
+}

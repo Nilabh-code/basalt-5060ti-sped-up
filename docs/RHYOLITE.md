@@ -69,6 +69,38 @@ Build time ~25 min at `-j 10` on this CPU; output `~/rhyolite-src/bin/basalt` (1
 
 Packs and `~/basalt/profiles` are shared; the fork keeps its own `rhyolite-<pack>.prof`.
 
+## Desktop launcher
+
+`~/Desktop/Basalt.desktop` (also in the app menu as "Basalt 35B") runs `basalt-gui.sh`,
+which opens a terminal and starts the engine, or - if it is already serving - just shows a
+notification with the local and tailnet URLs. Both files live in this repo (`desktop/`,
+`basalt-gui.sh`), so reinstalling is `cp desktop/Basalt.desktop ~/Desktop/ && chmod +x` plus
+`gio set ~/Desktop/Basalt.desktop metadata::trusted true` (GNOME needs the trusted bit or
+the icon shows as a text file).
+
+## Known bug in the fork (crash on long prompts)
+
+```
+basalt: error: w8a8_head_i8p_rows: no int8 plane quantized for this activation buffer
+       (n_in 2048, ncols 7)
+```
+
+The engine exits (code 1) mid-decode and the server restarts it on the next request, so
+the symptom is one failed response plus a ~14 s reload.
+
+Origin, from the source: `src/models/qwen4exp/decode/mtp/forward.cpp:360` calls
+`w8a8_head_i8p_rows(...)` when the draft head is scoring a draft-vocabulary subset
+(`dvocab_`) **and** the two-stage int8 head is on (`i8_vhead`, default 1 - see
+`decode/native_head.cpp:42,142,184`). On a 7-column window the activation plane that the
+two-stage head expects was never quantized, so the kernel refuses.
+
+We run with **`BASALT_I8_VHEAD=0`** (the launcher's default now), which selects the flat
+`w8a8_head_rows` path - the stock-proven head. Measured on this box it costs nothing
+(counting 378 vs 364, reasoning 280 vs 267, coding 226 vs 214 t/s in the same sweep) and
+removes the code path entirely. 42k/44k-token prompts with tools + streaming run clean.
+
+Set `BASALT_I8_VHEAD=1 ./basalt.sh` only if a future upstream build fixes that kernel.
+
 ## The remaining 2x is the overclock (root, one command)
 
 Their kit:

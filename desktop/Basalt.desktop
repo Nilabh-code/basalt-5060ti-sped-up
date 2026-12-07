@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Basalt 35B
+GenericName=Local LLM Server
+Comment=Start Qwen4-35B-A3B (Rhyolite) on 127.0.0.1:8080 and the tailnet
+Exec=/home/nilabh/basalt-5060ti-sped-up/basalt-gui.sh
+Icon=utilities-terminal
+Terminal=false
+StartupNotify=true
+Categories=Development;
+Keywords=llm;basalt;rhyolite;qwen;api;
