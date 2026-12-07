@@ -72,6 +72,10 @@ CONFIGS = {
     "combo-spec12": {"--resident-budget-gib": "10", "--vram-reserve-mib": "1000", "--spec": "12"},
     "combo-res11": {"--resident-budget-gib": "11", "--vram-reserve-mib": "1000", "--spec": "16"},
     "combo-suf8-spec16": {"--resident-budget-gib": "10", "--vram-reserve-mib": "1000", "--spec": "16", "--suffix-draft": "8"},
+    "spec20":      {"--spec": "20"},
+    "spec20-mtp":  {"--spec": "20", "--drafter": "mtp"},
+    "spec20-relaxed": {"--spec": "20", "--relaxed-drafting": "0.95"},
+    "spec20-suffix": {"--spec": "20", "--suffix-draft": "16"},
     "mmap":        {"--mmap-experts": None},
 }
 # "base2" etc: same flags as base, a second sample for the noise floor

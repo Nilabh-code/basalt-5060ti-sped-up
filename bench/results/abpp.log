@@ -1,0 +1,8 @@
+  base             ctx~16000  pp=   5965 t/s  [5444, 6486]
+  base             ctx~64000  pp=   6674 t/s  [5944, 7403]
+  prefill32k       ctx~16000  pp=   5981 t/s  [5495, 6467]
+  prefill32k       ctx~64000  pp=   7828 t/s  [7739, 7917]
+  prefill02        ctx~16000  pp=   6198 t/s  [5744, 6652]
+  prefill02        ctx~64000  pp=   7800 t/s  [7530, 8070]
+  prefill00        ctx~16000  pp=   6054 t/s  [5799, 6308]
+  prefill00        ctx~64000  pp=   7796 t/s  [7477, 8115]

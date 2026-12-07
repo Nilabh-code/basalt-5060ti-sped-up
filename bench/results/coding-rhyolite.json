@@ -1,0 +1,165 @@
+{
+ "bench": "coding",
+ "label": "rhyolite",
+ "n": 16,
+ "pass": 11,
+ "pass_rate": 0.6875,
+ "tok_s_avg": 282.65,
+ "tok_s_min": 216.9,
+ "rows": [
+  {
+   "id": "rle",
+   "pass": false,
+   "err": [
+    "SyntaxError: unterminated string literal (detected at line 25)"
+   ],
+   "ttft_s": 0.35033583641052246,
+   "tok_s": 379.8,
+   "gen": 4096,
+   "wall_s": 11.148094654083252
+  },
+  {
+   "id": "merge_intervals",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.36321473121643066,
+   "tok_s": 295.1,
+   "gen": 562,
+   "wall_s": 2.2677974700927734
+  },
+  {
+   "id": "lru",
+   "pass": false,
+   "err": [
+    "AssertionError"
+   ],
+   "ttft_s": 0.311934232711792,
+   "tok_s": 281.8,
+   "gen": 1580,
+   "wall_s": 5.918734073638916
+  },
+  {
+   "id": "toposort",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.37621593475341797,
+   "tok_s": 264.4,
+   "gen": 1008,
+   "wall_s": 4.189324378967285
+  },
+  {
+   "id": "brackets",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.30033040046691895,
+   "tok_s": 287.9,
+   "gen": 437,
+   "wall_s": 1.818570613861084
+  },
+  {
+   "id": "word_wrap",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.3081369400024414,
+   "tok_s": 233.5,
+   "gen": 1231,
+   "wall_s": 5.581888675689697
+  },
+  {
+   "id": "duration",
+   "pass": false,
+   "err": [
+    "AssertionError"
+   ],
+   "ttft_s": 0.3892030715942383,
+   "tok_s": 216.9,
+   "gen": 2649,
+   "wall_s": 12.60586953163147
+  },
+  {
+   "id": "rotated_search",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.40232038497924805,
+   "tok_s": 345.8,
+   "gen": 610,
+   "wall_s": 2.1667230129241943
+  },
+  {
+   "id": "flatten",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.257951021194458,
+   "tok_s": 234.5,
+   "gen": 912,
+   "wall_s": 4.147024154663086
+  },
+  {
+   "id": "lcs",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.260758638381958,
+   "tok_s": 303.2,
+   "gen": 238,
+   "wall_s": 1.0465457439422607
+  },
+  {
+   "id": "roman",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.2978818416595459,
+   "tok_s": 311.9,
+   "gen": 477,
+   "wall_s": 1.8278048038482666
+  },
+  {
+   "id": "rpn",
+   "pass": false,
+   "err": [
+    "AssertionError"
+   ],
+   "ttft_s": 0.2844662666320801,
+   "tok_s": 248.5,
+   "gen": 1517,
+   "wall_s": 6.3885338306427
+  },
+  {
+   "id": "spiral",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.3109714984893799,
+   "tok_s": 320.1,
+   "gen": 933,
+   "wall_s": 3.2264556884765625
+  },
+  {
+   "id": "median_two",
+   "pass": false,
+   "err": [
+    "ValueError: median of two empty sequences is undefined"
+   ],
+   "ttft_s": 0.2981891632080078,
+   "tok_s": 282.0,
+   "gen": 2475,
+   "wall_s": 9.076249122619629
+  },
+  {
+   "id": "chunk",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.3036806583404541,
+   "tok_s": 293.2,
+   "gen": 743,
+   "wall_s": 2.838688373565674
+  },
+  {
+   "id": "dedupe",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.2759079933166504,
+   "tok_s": 223.8,
+   "gen": 2271,
+   "wall_s": 10.424595832824707
+  }
+ ]
+}

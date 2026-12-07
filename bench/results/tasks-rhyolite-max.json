@@ -1,0 +1,24 @@
+{
+ "bench": "tasks",
+ "label": "rhyolite-max",
+ "rows": [
+  {
+   "task": "counting",
+   "engine_tok_s": 333.7,
+   "acc": "188/196",
+   "gen": 400
+  },
+  {
+   "task": "reasoning",
+   "engine_tok_s": 233.6,
+   "acc": "152/203",
+   "gen": 400
+  },
+  {
+   "task": "coding",
+   "engine_tok_s": 241.1,
+   "acc": "153/199",
+   "gen": 400
+  }
+ ]
+}

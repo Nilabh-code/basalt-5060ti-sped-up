@@ -1,0 +1,22 @@
+  [1/16] rle              FAIL  4096tok 380t/s ['SyntaxError: unterminated string literal (detected at line 25)']
+  [2/16] merge_intervals  PASS  562tok 295t/s 
+  [3/16] lru              FAIL  1580tok 282t/s ['AssertionError']
+  [4/16] toposort         PASS  1008tok 264t/s 
+  [5/16] brackets         PASS  437tok 288t/s 
+  [6/16] word_wrap        PASS  1231tok 234t/s 
+  [7/16] duration         FAIL  2649tok 217t/s ['AssertionError']
+  [8/16] rotated_search   PASS  610tok 346t/s 
+  [9/16] flatten          PASS  912tok 234t/s 
+  [10/16] lcs              PASS  238tok 303t/s 
+  [11/16] roman            PASS  477tok 312t/s 
+  [12/16] rpn              FAIL  1517tok 248t/s ['AssertionError']
+  [13/16] spiral           PASS  933tok 320t/s 
+  [14/16] median_two       FAIL  2475tok 282t/s ['ValueError: median of two empty sequences is undefined']
+  [15/16] chunk            PASS  743tok 293t/s 
+  [16/16] dedupe           PASS  2271tok 224t/s 
+coding: 11/16 (69%)  avg 282.6 t/s
+  state-track: 100% recall over 36 turns  ctx=2516tok  tg=286.9t/s  misses=[]
+  agentic: tests=PASS sorted=True neg=True tools=7 score=100%
+  needle@32000: HIT  prompt=25809tok  ttft=4.96s  tg=137.5t/s  -> '**4471-KILO**'
+  needle@96000: HIT  prompt=77273tok  ttft=9.01s  tg=130.2t/s  -> '**4471-KILO**'
+long-horizon composite: 100%

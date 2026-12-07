@@ -20,21 +20,30 @@ def main():
     sweep = load("sweep-summary.json")
     if sweep:
         lines += ["## Flag sweep (tg = decode tok/s, pp = prefill tok/s)", "",
-                  "| config | experts in VRAM | VRAM free MiB | tg @4k | tg @32k | pp @4k | coding (6) |",
+                  "| config | experts in VRAM | VRAM free MiB | tg @1k | tg @16k | pp @16k | coding (2) |",
                   "|---|---:|---:|---:|---:|---:|---:|"]
         for r in sweep:
             t = {x["ctx_target"]: x for x in r["throughput"]}
-            a, b = t.get(4096, {}), t.get(32768, {})
+            a, b = t.get(1024, {}), t.get(16384, {})
             lines.append(
                 f"| `{r['config']}` | {r['engine'].get('expert_slots')} | {r['engine'].get('vram_free_mib')} "
                 f"| {a.get('tg_tok_s') or 0:.0f} | {b.get('tg_tok_s') or 0:.0f} "
-                f"| {a.get('pp_tok_s') or 0:.0f} | {r['coding']['pass']}/{r['coding']['n']} |")
+                f"| {b.get('pp_tok_s') or 0:.0f} | {r['coding']['pass']}/{r['coding']['n']} |")
         lines.append("")
 
-    # ---- fixed-work load A/B
-    ab = load("load-ab.json")
+    # ---- fixed-work load A/B (merged over rounds)
+    ab = []
+    for name in ("load-ab-round1.json", "load-ab.json"):
+        d = load(name)
+        if d:
+            ab.extend(d)
     if ab:
-        rows = [r for r in ab if not r.get("failed")]
+        seen, rows = set(), []
+        for r in ab:                       # last sample per config wins
+            if r.get("failed") or r["config"] in seen:
+                continue
+            seen.add(r["config"])
+            rows.append(r)
         if rows:
             base = next((r for r in rows if r["config"] == "base"), None)
             lines += ["## Fixed-work load test (10 x 256 tokens at ~12k context)", "",

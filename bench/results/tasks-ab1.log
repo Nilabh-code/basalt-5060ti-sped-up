@@ -1,0 +1,23 @@
+  base             counting   engine=  257.6 t/s  acc=191/203
+  base             reasoning  engine=  222.8 t/s  acc=163/219
+  base             coding     engine=  187.2 t/s  acc=150/189
+  spec12           counting   engine=  254.7 t/s  acc=192/203
+  spec12           reasoning  engine=  227.1 t/s  acc=157/217
+  spec12           coding     engine=  204.3 t/s  acc=147/182
+  spec20           counting   engine=  265.5 t/s  acc=187/196
+  spec20           reasoning  engine=  229.0 t/s  acc=159/207
+  spec20           coding     engine=  173.6 t/s  acc=134/201
+  spec20-mtp       counting   engine=  144.9 t/s  acc=145/187
+  spec20-mtp       reasoning  engine=  136.6 t/s  acc=114/151
+  spec20-mtp       coding     engine=  123.2 t/s  acc=104/144
+  spec20-relaxed   counting   engine=  247.7 t/s  acc=191/203
+  spec20-relaxed   reasoning  engine=  199.9 t/s  acc=146/198
+  spec20-relaxed   coding     engine=  194.6 t/s  acc=151/193
+
+| config | counting | reasoning | coding |
+|---|---:|---:|---:|
+| `base` | 258 (191/203) | 223 (163/219) | 187 (150/189) |
+| `spec12` | 255 (192/203) | 227 (157/217) | 204 (147/182) |
+| `spec20` | 266 (187/196) | 229 (159/207) | 174 (134/201) |
+| `spec20-mtp` | 145 (145/187) | 137 (114/151) | 123 (104/144) |
+| `spec20-relaxed` | 248 (191/203) | 200 (146/198) | 195 (151/193) |

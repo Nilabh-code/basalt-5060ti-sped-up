@@ -1,0 +1,24 @@
+{
+ "bench": "tasks",
+ "label": "rhyolite-mmap",
+ "rows": [
+  {
+   "task": "counting",
+   "engine_tok_s": 256.4,
+   "acc": "179/182",
+   "gen": 400
+  },
+  {
+   "task": "reasoning",
+   "engine_tok_s": 183.3,
+   "acc": "162/203",
+   "gen": 400
+  },
+  {
+   "task": "coding",
+   "engine_tok_s": 184.8,
+   "acc": "136/187",
+   "gen": 400
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+  combo2             2560 tok in   16.5s =  155.3 tok/s (median req 158)
+  combo-spec12       2560 tok in   16.6s =  154.3 tok/s (median req 161)
+  combo-res11        2560 tok in   17.4s =  147.2 tok/s (median req 154)
+  combo-suf8-spec16  2560 tok in   17.1s =  149.9 tok/s (median req 152)
+
+| config | experts VRAM | vram free | tok/s (median) | samples |
+|---|---:|---:|---:|---|
+| `combo2` | 5690 | 908 | **155.3** | [155.3] |
+| `combo-spec12` | 5698 | 1103 | **154.3** | [154.3] |
+| `combo-res11` | 5800 | 904 | **147.2** | [147.2] |
+| `combo-suf8-spec16` | 5763 | 865 | **149.9** | [149.9] |

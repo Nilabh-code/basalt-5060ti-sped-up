@@ -1,0 +1,17 @@
+  [1/16] rle              PASS  458tok 292t/s 
+  [2/16] merge_intervals  PASS  1012tok 279t/s 
+  [3/16] lru              FAIL  1408tok 275t/s ['AssertionError']
+  [4/16] toposort         PASS  752tok 275t/s 
+  [5/16] brackets         PASS  543tok 252t/s 
+  [6/16] word_wrap        PASS  1181tok 230t/s 
+  [7/16] duration         PASS  1630tok 244t/s 
+  [8/16] rotated_search   PASS  693tok 311t/s 
+  [9/16] flatten          PASS  873tok 211t/s 
+  [10/16] lcs              PASS  224tok 324t/s 
+  [11/16] roman            PASS  1137tok 306t/s 
+  [12/16] rpn              PASS  855tok 280t/s 
+  [13/16] spiral           PASS  1001tok 342t/s 
+  [14/16] median_two       PASS  1369tok 280t/s 
+  [15/16] chunk            PASS  920tok 281t/s 
+  [16/16] dedupe           PASS  2621tok 233t/s 
+coding: 15/16 (94%)  avg 275.9 t/s

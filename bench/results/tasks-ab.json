@@ -1,0 +1,197 @@
+[
+ {
+  "bench": "tasks",
+  "label": "base",
+  "rows": [
+   {
+    "task": "counting",
+    "engine_tok_s": 257.6,
+    "acc": "191/203",
+    "gen": 400
+   },
+   {
+    "task": "reasoning",
+    "engine_tok_s": 222.8,
+    "acc": "163/219",
+    "gen": 400
+   },
+   {
+    "task": "coding",
+    "engine_tok_s": 187.2,
+    "acc": "150/189",
+    "gen": 400
+   }
+  ],
+  "config": "base",
+  "overrides": {},
+  "engine": {
+   "expert_slots": 5279,
+   "expert_total": 10240,
+   "vram_free_mib": 1712,
+   "ram_experts_mib": 9214,
+   "kv": "int8",
+   "spec": 8,
+   "mtp_max": 8,
+   "lookup": 3,
+   "pool_workers": 8
+  }
+ },
+ {
+  "bench": "tasks",
+  "label": "spec12",
+  "rows": [
+   {
+    "task": "counting",
+    "engine_tok_s": 254.7,
+    "acc": "192/203",
+    "gen": 400
+   },
+   {
+    "task": "reasoning",
+    "engine_tok_s": 227.1,
+    "acc": "157/217",
+    "gen": 400
+   },
+   {
+    "task": "coding",
+    "engine_tok_s": 204.3,
+    "acc": "147/182",
+    "gen": 400
+   }
+  ],
+  "config": "spec12",
+  "overrides": {
+   "--spec": "12"
+  },
+  "engine": {
+   "expert_slots": 5198,
+   "expert_total": 10240,
+   "vram_free_mib": 1942,
+   "ram_experts_mib": 9214,
+   "kv": "int8",
+   "spec": 8,
+   "mtp_max": 12,
+   "lookup": 3,
+   "pool_workers": 8
+  }
+ },
+ {
+  "bench": "tasks",
+  "label": "spec20",
+  "rows": [
+   {
+    "task": "counting",
+    "engine_tok_s": 265.5,
+    "acc": "187/196",
+    "gen": 400
+   },
+   {
+    "task": "reasoning",
+    "engine_tok_s": 229.0,
+    "acc": "159/207",
+    "gen": 400
+   },
+   {
+    "task": "coding",
+    "engine_tok_s": 173.6,
+    "acc": "134/201",
+    "gen": 400
+   }
+  ],
+  "config": "spec20",
+  "overrides": {
+   "--spec": "20"
+  },
+  "engine": {
+   "expert_slots": 5240,
+   "expert_total": 10240,
+   "vram_free_mib": 1865,
+   "ram_experts_mib": 9214,
+   "kv": "int8",
+   "spec": 8,
+   "mtp_max": 20,
+   "lookup": 3,
+   "pool_workers": 8
+  }
+ },
+ {
+  "bench": "tasks",
+  "label": "spec20-mtp",
+  "rows": [
+   {
+    "task": "counting",
+    "engine_tok_s": 144.9,
+    "acc": "145/187",
+    "gen": 400
+   },
+   {
+    "task": "reasoning",
+    "engine_tok_s": 136.6,
+    "acc": "114/151",
+    "gen": 400
+   },
+   {
+    "task": "coding",
+    "engine_tok_s": 123.2,
+    "acc": "104/144",
+    "gen": 400
+   }
+  ],
+  "config": "spec20-mtp",
+  "overrides": {
+   "--spec": "20",
+   "--drafter": "mtp"
+  },
+  "engine": {
+   "expert_slots": 4814,
+   "expert_total": 10240,
+   "vram_free_mib": 1216,
+   "ram_experts_mib": 9214,
+   "kv": "int8",
+   "spec": 8,
+   "mtp_max": 20,
+   "lookup": 3,
+   "pool_workers": 8
+  }
+ },
+ {
+  "bench": "tasks",
+  "label": "spec20-relaxed",
+  "rows": [
+   {
+    "task": "counting",
+    "engine_tok_s": 247.7,
+    "acc": "191/203",
+    "gen": 400
+   },
+   {
+    "task": "reasoning",
+    "engine_tok_s": 199.9,
+    "acc": "146/198",
+    "gen": 400
+   },
+   {
+    "task": "coding",
+    "engine_tok_s": 194.6,
+    "acc": "151/193",
+    "gen": 400
+   }
+  ],
+  "config": "spec20-relaxed",
+  "overrides": {
+   "--spec": "20",
+   "--relaxed-drafting": "0.95"
+  },
+  "engine": {
+   "expert_slots": 4839,
+   "expert_total": 10240,
+   "vram_free_mib": 1822,
+   "ram_experts_mib": 9737,
+   "kv": "int8",
+   "spec": 8,
+   "mtp_max": 20,
+   "lookup": 3,
+   "pool_workers": 8
+  }
+ }
+]

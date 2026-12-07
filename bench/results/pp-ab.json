@@ -1,0 +1,148 @@
+[
+ {
+  "bench": "pp",
+  "label": "base",
+  "rows": [
+   {
+    "ctx": 16000,
+    "pp_tok_s": 5965.081263858921,
+    "samples": [
+     5444,
+     6486
+    ]
+   },
+   {
+    "ctx": 64000,
+    "pp_tok_s": 6673.524308172297,
+    "samples": [
+     5944,
+     7403
+    ]
+   }
+  ],
+  "config": "base",
+  "overrides": {},
+  "engine": {
+   "expert_slots": 4677,
+   "expert_total": 10240,
+   "vram_free_mib": 1874,
+   "ram_experts_mib": 9221,
+   "kv": "int8",
+   "spec": 8,
+   "mtp_max": 8,
+   "lookup": 3,
+   "pool_workers": 8
+  }
+ },
+ {
+  "bench": "pp",
+  "label": "prefill32k",
+  "rows": [
+   {
+    "ctx": 16000,
+    "pp_tok_s": 5981.097365464582,
+    "samples": [
+     5495,
+     6467
+    ]
+   },
+   {
+    "ctx": 64000,
+    "pp_tok_s": 7827.593912084994,
+    "samples": [
+     7739,
+     7917
+    ]
+   }
+  ],
+  "config": "prefill32k",
+  "overrides": {
+   "--prefill": "auto:32768"
+  },
+  "engine": {
+   "expert_slots": 4740,
+   "expert_total": 10240,
+   "vram_free_mib": 1896,
+   "ram_experts_mib": 9214,
+   "kv": "int8",
+   "spec": 8,
+   "mtp_max": 8,
+   "lookup": 3,
+   "pool_workers": 8
+  }
+ },
+ {
+  "bench": "pp",
+  "label": "prefill02",
+  "rows": [
+   {
+    "ctx": 16000,
+    "pp_tok_s": 6198.319950499289,
+    "samples": [
+     5744,
+     6652
+    ]
+   },
+   {
+    "ctx": 64000,
+    "pp_tok_s": 7799.940013943597,
+    "samples": [
+     7530,
+     8070
+    ]
+   }
+  ],
+  "config": "prefill02",
+  "overrides": {
+   "--prefill-cpu-share": "0.2"
+  },
+  "engine": {
+   "expert_slots": 4708,
+   "expert_total": 10240,
+   "vram_free_mib": 1668,
+   "ram_experts_mib": 9214,
+   "kv": "int8",
+   "spec": 8,
+   "mtp_max": 8,
+   "lookup": 3,
+   "pool_workers": 8
+  }
+ },
+ {
+  "bench": "pp",
+  "label": "prefill00",
+  "rows": [
+   {
+    "ctx": 16000,
+    "pp_tok_s": 6053.690371917042,
+    "samples": [
+     5799,
+     6308
+    ]
+   },
+   {
+    "ctx": 64000,
+    "pp_tok_s": 7795.839555617148,
+    "samples": [
+     7477,
+     8115
+    ]
+   }
+  ],
+  "config": "prefill00",
+  "overrides": {
+   "--prefill-cpu-share": "0.0"
+  },
+  "engine": {
+   "expert_slots": 4710,
+   "expert_total": 10240,
+   "vram_free_mib": 1865,
+   "ram_experts_mib": 9214,
+   "kv": "int8",
+   "spec": 8,
+   "mtp_max": 8,
+   "lookup": 3,
+   "pool_workers": 8
+  }
+ }
+]

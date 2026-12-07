@@ -1,0 +1,24 @@
+{
+ "bench": "tasks",
+ "label": "rhyolite-final",
+ "rows": [
+  {
+   "task": "counting",
+   "engine_tok_s": 337.8,
+   "acc": "191/202",
+   "gen": 400
+  },
+  {
+   "task": "reasoning",
+   "engine_tok_s": 253.0,
+   "acc": "164/222",
+   "gen": 400
+  },
+  {
+   "task": "coding",
+   "engine_tok_s": 217.2,
+   "acc": "138/194",
+   "gen": 400
+  }
+ ]
+}
