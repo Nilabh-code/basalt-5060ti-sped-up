@@ -9,8 +9,15 @@
 # D2D 351 -> 455 GB/s at +350 core / +6000 NVML mem with 0 bit errors over 245 GB moved.
 set -euo pipefail
 
-RHYOLITE="${RHYOLITE_SRC:-$HOME/rhyolite-src}"
-PACK="${PACK:-$HOME/basalt/models/Qwen4-35B-A3B-NVFP4-Basalt-Uncensored.basalt}"
+# Under sudo $HOME is /root; resolve the invoking user's home instead.
+if [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ]; then
+  USER_HOME="$(getent passwd "$SUDO_USER" | cut -d: -f6)"
+else
+  USER_HOME="$HOME"
+fi
+
+RHYOLITE="${RHYOLITE_SRC:-$USER_HOME/rhyolite-src}"
+PACK="${PACK:-$USER_HOME/basalt/models/Qwen4-35B-A3B-NVFP4-Basalt-Uncensored.basalt}"
 CONF=/etc/default/rtx-blackwell-tune
 
 verify() {
