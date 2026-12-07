@@ -1,0 +1,157 @@
+{
+ "bench": "coding",
+ "label": "baseline-uncensored",
+ "n": 16,
+ "pass": 15,
+ "pass_rate": 0.9375,
+ "tok_s_avg": 237.15,
+ "tok_s_min": 184.7,
+ "rows": [
+  {
+   "id": "rle",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.40009307861328125,
+   "tok_s": 223.2,
+   "gen": 404,
+   "wall_s": 2.210782051086426
+  },
+  {
+   "id": "merge_intervals",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.3222322463989258,
+   "tok_s": 231.8,
+   "gen": 732,
+   "wall_s": 3.4815547466278076
+  },
+  {
+   "id": "lru",
+   "pass": false,
+   "err": [
+    "AssertionError"
+   ],
+   "ttft_s": 0.32682228088378906,
+   "tok_s": 266.0,
+   "gen": 1512,
+   "wall_s": 6.012493371963501
+  },
+  {
+   "id": "toposort",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.32916855812072754,
+   "tok_s": 227.1,
+   "gen": 819,
+   "wall_s": 3.93703031539917
+  },
+  {
+   "id": "brackets",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.2915818691253662,
+   "tok_s": 249.5,
+   "gen": 443,
+   "wall_s": 2.0681726932525635
+  },
+  {
+   "id": "word_wrap",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.28322386741638184,
+   "tok_s": 204.9,
+   "gen": 1051,
+   "wall_s": 5.41442346572876
+  },
+  {
+   "id": "duration",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.32774925231933594,
+   "tok_s": 193.8,
+   "gen": 1823,
+   "wall_s": 9.736320495605469
+  },
+  {
+   "id": "rotated_search",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.3060171604156494,
+   "tok_s": 281.2,
+   "gen": 792,
+   "wall_s": 3.1232857704162598
+  },
+  {
+   "id": "flatten",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.29609012603759766,
+   "tok_s": 184.7,
+   "gen": 854,
+   "wall_s": 4.920691967010498
+  },
+  {
+   "id": "lcs",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.25244855880737305,
+   "tok_s": 247.5,
+   "gen": 241,
+   "wall_s": 1.226914882659912
+  },
+  {
+   "id": "roman",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.2929713726043701,
+   "tok_s": 259.0,
+   "gen": 411,
+   "wall_s": 1.879884958267212
+  },
+  {
+   "id": "rpn",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.29218125343322754,
+   "tok_s": 229.1,
+   "gen": 766,
+   "wall_s": 3.6369776725769043
+  },
+  {
+   "id": "spiral",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.2942020893096924,
+   "tok_s": 302.6,
+   "gen": 916,
+   "wall_s": 3.321955680847168
+  },
+  {
+   "id": "median_two",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.35127854347229004,
+   "tok_s": 227.4,
+   "gen": 1468,
+   "wall_s": 6.807469367980957
+  },
+  {
+   "id": "chunk",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.320115327835083,
+   "tok_s": 245.5,
+   "gen": 776,
+   "wall_s": 3.4823873043060303
+  },
+  {
+   "id": "dedupe",
+   "pass": true,
+   "err": [],
+   "ttft_s": 0.2864570617675781,
+   "tok_s": 221.1,
+   "gen": 2330,
+   "wall_s": 10.823908805847168
+  }
+ ]
+}

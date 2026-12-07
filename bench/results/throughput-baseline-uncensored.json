@@ -1,0 +1,46 @@
+{
+ "bench": "throughput",
+ "label": "baseline-uncensored",
+ "rows": [
+  {
+   "label": "baseline-uncensored",
+   "ctx_target": 256,
+   "prompt_tokens": 254,
+   "pp_tok_s": 757.7565632458234,
+   "ttft_s": 0.34967589378356934,
+   "gen_tokens": 192,
+   "tg_tok_s": 131.0,
+   "hit": null
+  },
+  {
+   "label": "baseline-uncensored",
+   "ctx_target": 4096,
+   "prompt_tokens": 3357,
+   "pp_tok_s": 2840.822543792841,
+   "ttft_s": 1.193843126296997,
+   "gen_tokens": 192,
+   "tg_tok_s": 148.3,
+   "hit": null
+  },
+  {
+   "label": "baseline-uncensored",
+   "ctx_target": 16384,
+   "prompt_tokens": 13271,
+   "pp_tok_s": 5764.486143688646,
+   "ttft_s": 2.3291866779327393,
+   "gen_tokens": 192,
+   "tg_tok_s": 149.8,
+   "hit": null
+  },
+  {
+   "label": "baseline-uncensored",
+   "ctx_target": 65536,
+   "prompt_tokens": 52857,
+   "pp_tok_s": 3829.0242895329716,
+   "ttft_s": 13.899079322814941,
+   "gen_tokens": 192,
+   "tg_tok_s": 131.5,
+   "hit": null
+  }
+ ]
+}

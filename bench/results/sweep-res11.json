@@ -1,0 +1,47 @@
+{
+ "config": "res11",
+ "overrides": {
+  "--resident-budget-gib": "11"
+ },
+ "engine": {
+  "expert_slots": 5314,
+  "expert_total": 10240,
+  "vram_free_mib": 1895,
+  "ram_experts_mib": 11263,
+  "kv": "int8",
+  "spec": 8,
+  "mtp_max": 8,
+  "lookup": 3,
+  "pool_workers": 8
+ },
+ "throughput": [
+  {
+   "prompt_tokens": 3357,
+   "pp_tok_s": 25704.44104134763,
+   "ttft_s": 0.14246320724487305,
+   "gen_tokens": 230,
+   "tg_tok_s": 149.6,
+   "label": "res11",
+   "ctx_target": 4096,
+   "tg_first": 122.6,
+   "pp_first": 3360.0240216194575
+  },
+  {
+   "prompt_tokens": 26485,
+   "pp_tok_s": 146083.83894098178,
+   "ttft_s": 0.19699645042419434,
+   "gen_tokens": 238,
+   "tg_tok_s": 180.8,
+   "label": "res11",
+   "ctx_target": 32768,
+   "tg_first": 117.0,
+   "pp_first": 6761.034385929084
+  }
+ ],
+ "coding": {
+  "n": 4,
+  "pass": 3,
+  "pass_rate": 0.75,
+  "tok_s_avg": 254.675
+ }
+}

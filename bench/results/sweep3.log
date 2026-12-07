@@ -1,0 +1,76 @@
+
+=== base : {} ===
+  engine: {'expert_slots': 5342, 'expert_total': 10240, 'vram_free_mib': 1676, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~1024   prompt=878    pp=   2016t/s  tg_med= 151.1t/s  [131, 151, 161]  hit=98.8% pcie=0.0%
+  ctx~16384  prompt=13271  pp=   5530t/s  tg_med= 145.5t/s  [162, 142, 146]  hit=98.6% pcie=0.0%
+  [1/2] rle              PASS  470tok 211t/s 
+  [2/2] merge_intervals  PASS  877tok 235t/s 
+coding: 2/2 (100%)  avg 223.0 t/s
+
+=== base2 : {} ===
+  engine: {'expert_slots': 5345, 'expert_total': 10240, 'vram_free_mib': 1857, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~1024   prompt=878    pp=   2109t/s  tg_med= 151.2t/s  [139, 164, 151]  hit=98.9% pcie=0.0%
+  ctx~16384  prompt=13271  pp=   5629t/s  tg_med= 150.2t/s  [134, 150, 165]  hit=98.5% pcie=0.0%
+  [1/2] rle              PASS  460tok 214t/s 
+  [2/2] merge_intervals  PASS  988tok 243t/s 
+coding: 2/2 (100%)  avg 228.2 t/s
+
+=== res10 : {'--resident-budget-gib': '10'} ===
+  engine: {'expert_slots': 5198, 'expert_total': 10240, 'vram_free_mib': 2092, 'ram_experts_mib': 10239, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~1024   prompt=878    pp=   2068t/s  tg_med= 171.1t/s  [165, 171, 193]  hit=98.6% pcie=0.0%
+  ctx~16384  prompt=13271  pp=   5965t/s  tg_med= 157.9t/s  [159, 150, 158]  hit=99.0% pcie=0.0%
+  [1/2] rle              PASS  388tok 221t/s 
+  [2/2] merge_intervals  PASS  609tok 257t/s 
+coding: 2/2 (100%)  avg 238.6 t/s
+
+=== res10vr1000 : {'--resident-budget-gib': '10', '--vram-reserve-mib': '1000'} ===
+  engine: {'expert_slots': 5917, 'expert_total': 10240, 'vram_free_mib': 869, 'ram_experts_mib': 10239, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~1024   prompt=878    pp=   2220t/s  tg_med= 151.4t/s  [153, 149, 151]  hit=99.1% pcie=0.0%
+  ctx~16384  prompt=13271  pp=   5366t/s  tg_med= 164.2t/s  [158, 165, 164]  hit=99.1% pcie=0.0%
+  [1/2] rle              FAIL  580tok 224t/s ['AssertionError']
+  [2/2] merge_intervals  PASS  857tok 283t/s 
+coding: 1/2 (50%)  avg 253.1 t/s
+
+=== ctx131 : {'--max-context': '131072'} ===
+  engine: {'expert_slots': 5288, 'expert_total': 10240, 'vram_free_mib': 1802, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~1024   prompt=878    pp=   2031t/s  tg_med= 168.7t/s  [142, 175, 169]  hit=98.7% pcie=0.0%
+  ctx~16384  prompt=13271  pp=   5737t/s  tg_med= 154.5t/s  [148, 169, 154]  hit=98.8% pcie=0.0%
+  [1/2] rle              FAIL  4096tok 349t/s ['SyntaxError: unterminated string literal (detected at line 28)']
+  [2/2] merge_intervals  PASS  856tok 218t/s 
+coding: 1/2 (50%)  avg 283.4 t/s
+
+=== swap256 : {'--adapt-swaps': '256'} ===
+  engine: {'expert_slots': 5247, 'expert_total': 10240, 'vram_free_mib': 1816, 'ram_experts_mib': 10129, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~1024   prompt=878    pp=   1962t/s  tg_med= 170.3t/s  [156, 170, 194]  hit=99.0% pcie=0.0%
+  ctx~16384  prompt=13271  pp=   5773t/s  tg_med= 144.4t/s  [137, 144, 150]  hit=98.6% pcie=0.0%
+  [1/2] rle              PASS  422tok 202t/s 
+  [2/2] merge_intervals  PASS  711tok 235t/s 
+coding: 2/2 (100%)  avg 218.5 t/s
+
+=== suffix8 : {'--suffix-draft': '8'} ===
+  engine: {'expert_slots': 5262, 'expert_total': 10240, 'vram_free_mib': 1873, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 8, 'pool_workers': 8}
+  ctx~1024   prompt=878    pp=   2002t/s  tg_med= 158.2t/s  [158, 160, 149]  hit=98.9% pcie=0.0%
+  ctx~16384  prompt=13271  pp=   5473t/s  tg_med= 144.7t/s  [134, 156, 145]  hit=98.5% pcie=0.0%
+  [1/2] rle              FAIL  472tok 203t/s ['AssertionError']
+  [2/2] merge_intervals  PASS  692tok 227t/s 
+coding: 1/2 (50%)  avg 214.9 t/s
+
+=== rts3 : {'--route-tail-skip': '3'} ===
+  engine: {'expert_slots': 5266, 'expert_total': 10240, 'vram_free_mib': 1919, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~1024   prompt=878    pp=   2015t/s  tg_med= 156.9t/s  [157, 178, 156]  hit=99.8% pcie=0.0%
+  ctx~16384  prompt=13271  pp=   5395t/s  tg_med= 158.4t/s  [160, 158, 150]  hit=99.5% pcie=0.0%
+  [1/2] rle              PASS  397tok 253t/s 
+  [2/2] merge_intervals  PASS  465tok 320t/s 
+coding: 2/2 (100%)  avg 286.8 t/s
+
+
+| config | experts VRAM | vram free | tg @1k | tg @16k | pp @1k | pp @16k | hit@16k | coding |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| `base` | 5342 | 1676 | 151 | 146 | 2016 | 5530 | 98.6% | 2/2 |
+| `base2` | 5345 | 1857 | 151 | 150 | 2109 | 5629 | 98.5% | 2/2 |
+| `res10` | 5198 | 2092 | 171 | 158 | 2068 | 5965 | 99.0% | 2/2 |
+| `res10vr1000` | 5917 | 869 | 151 | 164 | 2220 | 5366 | 99.1% | 1/2 |
+| `ctx131` | 5288 | 1802 | 169 | 154 | 2031 | 5737 | 98.8% | 1/2 |
+| `swap256` | 5247 | 1816 | 170 | 144 | 1962 | 5773 | 98.6% | 2/2 |
+| `suffix8` | 5262 | 1873 | 158 | 145 | 2002 | 5473 | 98.5% | 1/2 |
+| `rts3` | 5266 | 1919 | 157 | 158 | 2015 | 5395 | 99.5% | 2/2 |

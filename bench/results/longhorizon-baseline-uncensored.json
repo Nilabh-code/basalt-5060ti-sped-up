@@ -1,0 +1,271 @@
+{
+ "bench": "longhorizon",
+ "label": "baseline-uncensored",
+ "state": {
+  "name": "state_track",
+  "score": 1.0,
+  "checks": {
+   "project": true,
+   "user_id": true,
+   "budget_usd": true,
+   "cutover": true,
+   "owner": true,
+   "blocked_reason": true
+  },
+  "n_turns": 36,
+  "turns": [
+   {
+    "i": 0,
+    "ctx_tokens": 167,
+    "tok_s": 123.1
+   },
+   {
+    "i": 1,
+    "ctx_tokens": 239,
+    "tok_s": 168.7
+   },
+   {
+    "i": 2,
+    "ctx_tokens": 291,
+    "tok_s": 129.8
+   },
+   {
+    "i": 3,
+    "ctx_tokens": 370,
+    "tok_s": 138.6
+   },
+   {
+    "i": 4,
+    "ctx_tokens": 465,
+    "tok_s": 216.2
+   },
+   {
+    "i": 5,
+    "ctx_tokens": 536,
+    "tok_s": 237.2
+   },
+   {
+    "i": 6,
+    "ctx_tokens": 581,
+    "tok_s": 146.0
+   },
+   {
+    "i": 7,
+    "ctx_tokens": 680,
+    "tok_s": 168.4
+   },
+   {
+    "i": 8,
+    "ctx_tokens": 726,
+    "tok_s": 152.3
+   },
+   {
+    "i": 9,
+    "ctx_tokens": 797,
+    "tok_s": 173.3
+   },
+   {
+    "i": 10,
+    "ctx_tokens": 871,
+    "tok_s": 179.9
+   },
+   {
+    "i": 11,
+    "ctx_tokens": 941,
+    "tok_s": 159.6
+   },
+   {
+    "i": 12,
+    "ctx_tokens": 1017,
+    "tok_s": 172.6
+   },
+   {
+    "i": 13,
+    "ctx_tokens": 1089,
+    "tok_s": 221.4
+   },
+   {
+    "i": 14,
+    "ctx_tokens": 1157,
+    "tok_s": 189.9
+   },
+   {
+    "i": 15,
+    "ctx_tokens": 1225,
+    "tok_s": 175.1
+   },
+   {
+    "i": 16,
+    "ctx_tokens": 1300,
+    "tok_s": 207.0
+   },
+   {
+    "i": 17,
+    "ctx_tokens": 1371,
+    "tok_s": 154.1
+   },
+   {
+    "i": 18,
+    "ctx_tokens": 1443,
+    "tok_s": 175.1
+   },
+   {
+    "i": 19,
+    "ctx_tokens": 1511,
+    "tok_s": 190.7
+   },
+   {
+    "i": 20,
+    "ctx_tokens": 1590,
+    "tok_s": 202.4
+   },
+   {
+    "i": 21,
+    "ctx_tokens": 1661,
+    "tok_s": 193.6
+   },
+   {
+    "i": 22,
+    "ctx_tokens": 1736,
+    "tok_s": 177.5
+   },
+   {
+    "i": 23,
+    "ctx_tokens": 1806,
+    "tok_s": 183.6
+   },
+   {
+    "i": 24,
+    "ctx_tokens": 1881,
+    "tok_s": 212.7
+   },
+   {
+    "i": 25,
+    "ctx_tokens": 1953,
+    "tok_s": 203.9
+   },
+   {
+    "i": 26,
+    "ctx_tokens": 2021,
+    "tok_s": 221.9
+   },
+   {
+    "i": 27,
+    "ctx_tokens": 2089,
+    "tok_s": 206.3
+   },
+   {
+    "i": 28,
+    "ctx_tokens": 2164,
+    "tok_s": 196.8
+   },
+   {
+    "i": 29,
+    "ctx_tokens": 2235,
+    "tok_s": 216.2
+   },
+   {
+    "i": 30,
+    "ctx_tokens": 2307,
+    "tok_s": 231.1
+   },
+   {
+    "i": 31,
+    "ctx_tokens": 2375,
+    "tok_s": 234.1
+   },
+   {
+    "i": 32,
+    "ctx_tokens": 2454,
+    "tok_s": 226.1
+   },
+   {
+    "i": 33,
+    "ctx_tokens": 2525,
+    "tok_s": 250.0
+   },
+   {
+    "i": 34,
+    "ctx_tokens": 2600,
+    "tok_s": 209.1
+   },
+   {
+    "i": 35,
+    "ctx_tokens": 2670,
+    "tok_s": 253.6
+   }
+  ],
+  "final_tok_s": 239.7,
+  "ctx_tokens": 2766,
+  "final_text": "```json\n{\n  \"project\": \"helios-relay\",\n  \"requester\": \"U-8814-KX\",\n  \"budget\": 47250,\n  \"cutover\": \"2027-03-14\",\n  \"owner\": \"Mira Sandoval\",\n  \"blocker\": \"undocumented firmware CRC\"\n}\n```"
+ },
+ "agentic": {
+  "name": "agentic",
+  "score": 1.0,
+  "tests_pass": true,
+  "sorted_ok": true,
+  "neg_ok": true,
+  "tool_calls": 7,
+  "log": [
+   {
+    "turn": 0,
+    "tool": "list_files",
+    "ok": true
+   },
+   {
+    "turn": 0,
+    "tool": "read_file",
+    "ok": true
+   },
+   {
+    "turn": 1,
+    "tool": "read_file",
+    "ok": true
+   },
+   {
+    "turn": 1,
+    "tool": "read_file",
+    "ok": true
+   },
+   {
+    "turn": 2,
+    "tool": "write_file",
+    "ok": true
+   },
+   {
+    "turn": 2,
+    "tool": "write_file",
+    "ok": true
+   },
+   {
+    "turn": 3,
+    "tool": "run_tests",
+    "ok": true
+   },
+   {
+    "turn": 4,
+    "no_tool_call": true,
+    "text": "All done \u2014 4 tests pass. Summary of changes:\n\n**inventory.py**\n- `total_value`: now skips items with negative qty (`if i['qty'] >= 0`), so a negative-qty item no longer drags the total down.\n- `in_sto"
+   }
+  ]
+ },
+ "needles": [
+  {
+   "name": "needle",
+   "ctx": 32000,
+   "hit": true,
+   "prompt_tokens": 25809,
+   "ttft_s": 4.539664030075073,
+   "tok_s": 113.0
+  },
+  {
+   "name": "needle",
+   "ctx": 96000,
+   "hit": true,
+   "prompt_tokens": 77273,
+   "ttft_s": 9.272051572799683,
+   "tok_s": 131.5
+  }
+ ],
+ "score": 1.0
+}

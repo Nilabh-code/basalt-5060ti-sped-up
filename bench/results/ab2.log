@@ -1,0 +1,15 @@
+  spec24             2560 tok in   20.3s =  126.1 tok/s (median req 137)
+  spec32             2560 tok in   20.5s =  124.9 tok/s (median req 143)
+  relaxed07          2560 tok in   16.9s =  151.3 tok/s (median req 158)
+  combo              2560 tok in   16.3s =  157.3 tok/s (median req 161)
+  combo-spec16       2560 tok in   15.9s =  161.2 tok/s (median req 163)
+  combo-ctx131       2560 tok in   17.5s =  146.6 tok/s (median req 151)
+
+| config | experts VRAM | vram free | tok/s (median) | samples |
+|---|---:|---:|---:|---|
+| `spec24` | 5195 | 1806 | **126.1** | [126.1] |
+| `spec32` | 5305 | 1827 | **124.9** | [124.9] |
+| `relaxed07` | 5313 | 1839 | **151.3** | [151.3] |
+| `combo` | 5776 | 953 | **157.3** | [157.3] |
+| `combo-spec16` | 5676 | 1121 | **161.2** | [161.2] |
+| `combo-ctx131` | 5818 | 843 | **146.6** | [146.6] |

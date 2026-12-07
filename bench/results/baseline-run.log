@@ -1,0 +1,26 @@
+  ctx~256     prompt=254    pp=     758t/s  ttft= 0.35s  tg= 131.0t/s  gen=192
+  ctx~4096    prompt=3357   pp=    2841t/s  ttft= 1.19s  tg= 148.3t/s  gen=192
+  ctx~16384   prompt=13271  pp=    5764t/s  ttft= 2.33s  tg= 149.8t/s  gen=192
+  ctx~65536   prompt=52857  pp=    3829t/s  ttft=13.90s  tg= 131.5t/s  gen=192
+  [1/16] rle              PASS  410tok 196t/s 
+  [2/16] merge_intervals  PASS  896tok 233t/s 
+  [3/16] lru              FAIL  1908tok 231t/s ['AssertionError']
+  [4/16] toposort         PASS  995tok 200t/s 
+  [5/16] brackets         PASS  447tok 233t/s 
+  [6/16] word_wrap        PASS  1309tok 182t/s 
+  [7/16] duration         FAIL  2024tok 207t/s ["AssertionError: parse_duration('1h2m3s') -> 3723, expected 7323"]
+  [8/16] rotated_search   FAIL  921tok 254t/s ['AssertionError']
+  [9/16] flatten          FAIL  2400tok 255t/s ['SyntaxError: too many nested parentheses']
+  [10/16] lcs              PASS  430tok 216t/s 
+  [11/16] roman            PASS  477tok 253t/s 
+  [12/16] rpn              PASS  865tok 224t/s 
+  [13/16] spiral           PASS  967tok 257t/s 
+  [14/16] median_two       PASS  2103tok 226t/s 
+  [15/16] chunk            PASS  921tok 228t/s 
+  [16/16] dedupe           FAIL  2400tok 210t/s ['SyntaxError: invalid syntax']
+coding: 11/16 (69%)  avg 225.3 t/s
+  state-track: 100% recall over 36 turns  ctx=2818tok  tg=207.9t/s  misses=[]
+  agentic: tests=FAIL sorted=False neg=False tools=0 score=0%
+  needle@32000: HIT  prompt=25809tok  ttft=6.32s  tg=98.8t/s  -> '**4471-KILO**'
+  needle@96000: HIT  prompt=77273tok  ttft=9.73s  tg=153.7t/s  -> '**4471-KILO**'
+long-horizon composite: 65%

@@ -1,0 +1,22 @@
+  [1/16] rle              PASS  404tok 223t/s 
+  [2/16] merge_intervals  PASS  732tok 232t/s 
+  [3/16] lru              FAIL  1512tok 266t/s ['AssertionError']
+  [4/16] toposort         PASS  819tok 227t/s 
+  [5/16] brackets         PASS  443tok 250t/s 
+  [6/16] word_wrap        PASS  1051tok 205t/s 
+  [7/16] duration         PASS  1823tok 194t/s 
+  [8/16] rotated_search   PASS  792tok 281t/s 
+  [9/16] flatten          PASS  854tok 185t/s 
+  [10/16] lcs              PASS  241tok 248t/s 
+  [11/16] roman            PASS  411tok 259t/s 
+  [12/16] rpn              PASS  766tok 229t/s 
+  [13/16] spiral           PASS  916tok 303t/s 
+  [14/16] median_two       PASS  1468tok 227t/s 
+  [15/16] chunk            PASS  776tok 246t/s 
+  [16/16] dedupe           PASS  2330tok 221t/s 
+coding: 15/16 (94%)  avg 237.2 t/s
+  state-track: 100% recall over 36 turns  ctx=2766tok  tg=239.7t/s  misses=[]
+  agentic: tests=PASS sorted=True neg=True tools=7 score=100%
+  needle@32000: HIT  prompt=25809tok  ttft=4.54s  tg=113.0t/s  -> '**4471-KILO**'
+  needle@96000: HIT  prompt=77273tok  ttft=9.27s  tg=131.5t/s  -> '**4471-KILO**'
+long-horizon composite: 100%

@@ -1,0 +1,47 @@
+{
+ "config": "adapt4",
+ "overrides": {
+  "--adapt-every": "4"
+ },
+ "engine": {
+  "expert_slots": 5340,
+  "expert_total": 10240,
+  "vram_free_mib": 1910,
+  "ram_experts_mib": 9214,
+  "kv": "int8",
+  "spec": 8,
+  "mtp_max": 8,
+  "lookup": 3,
+  "pool_workers": 8
+ },
+ "throughput": [
+  {
+   "prompt_tokens": 3357,
+   "pp_tok_s": 47281.69014084507,
+   "ttft_s": 0.08298540115356445,
+   "gen_tokens": 252,
+   "tg_tok_s": 158.1,
+   "label": "adapt4",
+   "ctx_target": 4096,
+   "tg_first": 99.3,
+   "pp_first": 3051.8181818181815
+  },
+  {
+   "prompt_tokens": 26485,
+   "pp_tok_s": 156715.97633136093,
+   "ttft_s": 0.18403244018554688,
+   "gen_tokens": 228,
+   "tg_tok_s": 148.8,
+   "label": "adapt4",
+   "ctx_target": 32768,
+   "tg_first": 120.4,
+   "pp_first": 6797.648991324881
+  }
+ ],
+ "coding": {
+  "n": 4,
+  "pass": 3,
+  "pass_rate": 0.75,
+  "tok_s_avg": 237.075
+ }
+}

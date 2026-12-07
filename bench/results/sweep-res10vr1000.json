@@ -1,0 +1,68 @@
+{
+ "config": "res10vr1000",
+ "overrides": {
+  "--resident-budget-gib": "10",
+  "--vram-reserve-mib": "1000"
+ },
+ "engine": {
+  "expert_slots": 5917,
+  "expert_total": 10240,
+  "vram_free_mib": 869,
+  "ram_experts_mib": 10239,
+  "kv": "int8",
+  "spec": 8,
+  "mtp_max": 8,
+  "lookup": 3,
+  "pool_workers": 8
+ },
+ "throughput": [
+  {
+   "label": "res10vr1000",
+   "ctx_target": 1024,
+   "prompt_tokens": 878,
+   "pp_tok_s": 2219.9747155499367,
+   "ttft_cold_s": 0.9712867736816406,
+   "tg_tok_s": 151.4,
+   "tg_all": [
+    152.9,
+    148.9,
+    151.4
+   ],
+   "tg_min": 148.9,
+   "tg_max": 152.9,
+   "engine": {
+    "hit": "99.1%",
+    "pcie": "0.0%",
+    "acc": "61%",
+    "dl": "1.9"
+   }
+  },
+  {
+   "label": "res10vr1000",
+   "ctx_target": 16384,
+   "prompt_tokens": 13271,
+   "pp_tok_s": 5365.922691250203,
+   "ttft_cold_s": 2.49481201171875,
+   "tg_tok_s": 164.2,
+   "tg_all": [
+    157.5,
+    165.1,
+    164.2
+   ],
+   "tg_min": 157.5,
+   "tg_max": 165.1,
+   "engine": {
+    "hit": "99.1%",
+    "pcie": "0.0%",
+    "acc": "59%",
+    "dl": "2.3"
+   }
+  }
+ ],
+ "coding": {
+  "n": 2,
+  "pass": 1,
+  "pass_rate": 0.5,
+  "tok_s_avg": 253.14999999999998
+ }
+}

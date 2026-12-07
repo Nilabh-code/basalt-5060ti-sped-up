@@ -1,0 +1,67 @@
+{
+ "config": "ctx131",
+ "overrides": {
+  "--max-context": "131072"
+ },
+ "engine": {
+  "expert_slots": 5288,
+  "expert_total": 10240,
+  "vram_free_mib": 1802,
+  "ram_experts_mib": 9214,
+  "kv": "int8",
+  "spec": 8,
+  "mtp_max": 8,
+  "lookup": 3,
+  "pool_workers": 8
+ },
+ "throughput": [
+  {
+   "label": "ctx131",
+   "ctx_target": 1024,
+   "prompt_tokens": 878,
+   "pp_tok_s": 2030.9969928290539,
+   "ttft_cold_s": 1.0021336078643799,
+   "tg_tok_s": 168.7,
+   "tg_all": [
+    142.4,
+    174.6,
+    168.7
+   ],
+   "tg_min": 142.4,
+   "tg_max": 174.6,
+   "engine": {
+    "hit": "98.7%",
+    "pcie": "0.0%",
+    "acc": "68%",
+    "dl": "2.3"
+   }
+  },
+  {
+   "label": "ctx131",
+   "ctx_target": 16384,
+   "prompt_tokens": 13271,
+   "pp_tok_s": 5737.074182950027,
+   "ttft_cold_s": 2.3375356197357178,
+   "tg_tok_s": 154.5,
+   "tg_all": [
+    148.5,
+    169.4,
+    154.5
+   ],
+   "tg_min": 148.5,
+   "tg_max": 169.4,
+   "engine": {
+    "hit": "98.8%",
+    "pcie": "0.0%",
+    "acc": "64%",
+    "dl": "2.3"
+   }
+  }
+ ],
+ "coding": {
+  "n": 2,
+  "pass": 1,
+  "pass_rate": 0.5,
+  "tok_s_avg": 283.45
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "config": "kv-nvfp4",
+ "overrides": {
+  "--kv": "nvfp4"
+ },
+ "engine": {
+  "expert_slots": 5391,
+  "expert_total": 10240,
+  "vram_free_mib": 1792,
+  "ram_experts_mib": 9214,
+  "kv": "nvfp4",
+  "spec": 8,
+  "mtp_max": 8,
+  "lookup": 3,
+  "pool_workers": 8
+ },
+ "throughput": [
+  {
+   "label": "kv-nvfp4",
+   "ctx_target": 4096,
+   "prompt_tokens": 3357,
+   "pp_tok_s": 2441.2769980365065,
+   "ttft_s": 1.9068126678466797,
+   "gen_tokens": 150,
+   "tg_tok_s": 135.2,
+   "hit": null
+  },
+  {
+   "label": "kv-nvfp4",
+   "ctx_target": 32768,
+   "prompt_tokens": 26485,
+   "pp_tok_s": 4134.727968152369,
+   "ttft_s": 6.432184219360352,
+   "gen_tokens": 192,
+   "tg_tok_s": 160.0,
+   "hit": null
+  }
+ ],
+ "coding": {
+  "n": 6,
+  "pass": 5,
+  "pass_rate": 0.8333333333333334,
+  "tok_s_avg": 232.51666666666665
+ }
+}

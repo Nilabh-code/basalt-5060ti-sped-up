@@ -1,0 +1,67 @@
+{
+ "config": "rts3",
+ "overrides": {
+  "--route-tail-skip": "3"
+ },
+ "engine": {
+  "expert_slots": 5266,
+  "expert_total": 10240,
+  "vram_free_mib": 1919,
+  "ram_experts_mib": 9214,
+  "kv": "int8",
+  "spec": 8,
+  "mtp_max": 8,
+  "lookup": 3,
+  "pool_workers": 8
+ },
+ "throughput": [
+  {
+   "label": "rts3",
+   "ctx_target": 1024,
+   "prompt_tokens": 878,
+   "pp_tok_s": 2014.6856356126664,
+   "ttft_cold_s": 1.01863431930542,
+   "tg_tok_s": 156.9,
+   "tg_all": [
+    156.9,
+    177.5,
+    156.2
+   ],
+   "tg_min": 156.2,
+   "tg_max": 177.5,
+   "engine": {
+    "hit": "99.8%",
+    "pcie": "0.0%",
+    "acc": "57%",
+    "dl": "2.2"
+   }
+  },
+  {
+   "label": "rts3",
+   "ctx_target": 16384,
+   "prompt_tokens": 13271,
+   "pp_tok_s": 5395.373419522706,
+   "ttft_cold_s": 2.4799907207489014,
+   "tg_tok_s": 158.4,
+   "tg_all": [
+    160.0,
+    158.4,
+    150.0
+   ],
+   "tg_min": 150.0,
+   "tg_max": 160.0,
+   "engine": {
+    "hit": "99.5%",
+    "pcie": "0.0%",
+    "acc": "65%",
+    "dl": "2.0"
+   }
+  }
+ ],
+ "coding": {
+  "n": 2,
+  "pass": 2,
+  "pass_rate": 1.0,
+  "tok_s_avg": 286.8
+ }
+}

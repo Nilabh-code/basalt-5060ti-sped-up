@@ -1,0 +1,47 @@
+{
+ "config": "vr1000",
+ "overrides": {
+  "--vram-reserve-mib": "1000"
+ },
+ "engine": {
+  "expert_slots": 5942,
+  "expert_total": 10240,
+  "vram_free_mib": 893,
+  "ram_experts_mib": 9214,
+  "kv": "int8",
+  "spec": 8,
+  "mtp_max": 8,
+  "lookup": 3,
+  "pool_workers": 8
+ },
+ "throughput": [
+  {
+   "prompt_tokens": 3357,
+   "pp_tok_s": 44581.673306772915,
+   "ttft_s": 0.08791160583496094,
+   "gen_tokens": 178,
+   "tg_tok_s": 147.0,
+   "label": "vr1000",
+   "ctx_target": 4096,
+   "tg_first": 109.7,
+   "pp_first": 3693.8820422535214
+  },
+  {
+   "prompt_tokens": 26485,
+   "pp_tok_s": 152651.2968299712,
+   "ttft_s": 0.18964600563049316,
+   "gen_tokens": 256,
+   "tg_tok_s": 178.9,
+   "label": "vr1000",
+   "ctx_target": 32768,
+   "tg_first": 123.2,
+   "pp_first": 6493.012993380731
+  }
+ ],
+ "coding": {
+  "n": 4,
+  "pass": 3,
+  "pass_rate": 0.75,
+  "tok_s_avg": 258.525
+ }
+}

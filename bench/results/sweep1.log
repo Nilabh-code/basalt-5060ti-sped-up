@@ -1,0 +1,43 @@
+
+=== base : {} ===
+  engine: {'expert_slots': 5383, 'expert_total': 10240, 'vram_free_mib': 1882, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=    3211t/s  ttft= 1.63s  tg= 132.1t/s  gen=192
+  ctx~32768   prompt=26485  pp=    6414t/s  ttft= 4.17s  tg= 164.7t/s  gen=192
+  [1/6] rle              PASS  527tok 211t/s 
+  [2/6] merge_intervals  PASS  821tok 243t/s 
+  [3/6] lru              FAIL  1576tok 258t/s ['AssertionError']
+  [4/6] toposort         PASS  760tok 233t/s 
+  [5/6] brackets         PASS  232tok 285t/s 
+  [6/6] word_wrap        PASS  1357tok 200t/s 
+coding: 5/6 (83%)  avg 238.2 t/s
+
+=== kv-nvfp4 : {'--kv': 'nvfp4'} ===
+  engine: {'expert_slots': 5391, 'expert_total': 10240, 'vram_free_mib': 1792, 'ram_experts_mib': 9214, 'kv': 'nvfp4', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=    2441t/s  ttft= 1.91s  tg= 135.2t/s  gen=150
+  ctx~32768   prompt=26485  pp=    4135t/s  ttft= 6.43s  tg= 160.0t/s  gen=192
+  [1/6] rle              PASS  377tok 220t/s 
+  [2/6] merge_intervals  PASS  646tok 264t/s 
+  [3/6] lru              FAIL  1357tok 231t/s ['AssertionError']
+  [4/6] toposort         PASS  1009tok 215t/s 
+  [5/6] brackets         PASS  460tok 262t/s 
+  [6/6] word_wrap        PASS  1064tok 204t/s 
+coding: 5/6 (83%)  avg 232.5 t/s
+
+=== kv-q4_0 : {'--kv': 'q4_0'} ===
+  engine: {'expert_slots': 5298, 'expert_total': 10240, 'vram_free_mib': 1953, 'ram_experts_mib': 9214, 'kv': 'q4_0', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=    2778t/s  ttft= 1.75s  tg= 129.4t/s  gen=192
+  ctx~32768   prompt=26485  pp=    4927t/s  ttft= 5.40s  tg= 157.1t/s  gen=192
+  [1/6] rle              PASS  327tok 208t/s 
+  [2/6] merge_intervals  PASS  710tok 239t/s 
+  [3/6] lru              FAIL  1193tok 243t/s ['AssertionError']
+  [4/6] toposort         PASS  749tok 262t/s 
+  [5/6] brackets         PASS  368tok 266t/s 
+  [6/6] word_wrap        PASS  1013tok 211t/s 
+coding: 5/6 (83%)  avg 238.3 t/s
+
+=== res11 : {'--resident-budget-gib': '11'} ===
+  engine: {'expert_slots': 5362, 'expert_total': 10240, 'vram_free_mib': 1797, 'ram_experts_mib': 11263, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=    3353t/s  ttft= 1.57s  tg= 141.2t/s  gen=192
+  ctx~32768   prompt=26485  pp=    6889t/s  ttft= 3.87s  tg= 180.3t/s  gen=192
+  [1/6] rle              PASS  421tok 233t/s 
+  [2/6] merge_intervals  PASS  1286tok 265t/s 

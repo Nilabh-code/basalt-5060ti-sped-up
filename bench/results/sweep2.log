@@ -1,0 +1,81 @@
+
+=== base : {} ===
+  engine: {'expert_slots': 5307, 'expert_total': 10240, 'vram_free_mib': 1871, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=   20211t/s  ttft= 0.18s  tg= 152.9t/s  (cold 123)
+  ctx~32768   prompt=26485  pp=  149972t/s  ttft= 0.19s  tg= 153.5t/s  (cold 107)
+  [1/4] rle              PASS  517tok 214t/s 
+  [2/4] merge_intervals  PASS  1162tok 236t/s 
+  [3/4] lru              FAIL  756tok 228t/s ['AssertionError']
+  [4/4] toposort         PASS  785tok 233t/s 
+coding: 3/4 (75%)  avg 227.9 t/s
+
+=== res11 : {'--resident-budget-gib': '11'} ===
+  engine: {'expert_slots': 5314, 'expert_total': 10240, 'vram_free_mib': 1895, 'ram_experts_mib': 11263, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=   25704t/s  ttft= 0.14s  tg= 149.6t/s  (cold 123)
+  ctx~32768   prompt=26485  pp=  146084t/s  ttft= 0.20s  tg= 180.8t/s  (cold 117)
+  [1/4] rle              PASS  560tok 230t/s 
+  [2/4] merge_intervals  PASS  840tok 256t/s 
+  [3/4] lru              FAIL  1652tok 276t/s ['AssertionError']
+  [4/4] toposort         PASS  562tok 256t/s 
+coding: 3/4 (75%)  avg 254.7 t/s
+
+=== res10 : {'--resident-budget-gib': '10'} ===
+  engine: {'expert_slots': 5374, 'expert_total': 10240, 'vram_free_mib': 1784, 'ram_experts_mib': 10239, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=   44880t/s  ttft= 0.09s  tg= 155.7t/s  (cold 94)
+  ctx~32768   prompt=26485  pp=  149380t/s  ttft= 0.19s  tg= 192.9t/s  (cold 123)
+  [1/4] rle              PASS  361tok 235t/s 
+  [2/4] merge_intervals  PASS  998tok 268t/s 
+  [3/4] lru              FAIL  1860tok 267t/s ['AssertionError']
+  [4/4] toposort         PASS  910tok 231t/s 
+coding: 3/4 (75%)  avg 250.1 t/s
+
+=== vr1000 : {'--vram-reserve-mib': '1000'} ===
+  engine: {'expert_slots': 5942, 'expert_total': 10240, 'vram_free_mib': 893, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=   44582t/s  ttft= 0.09s  tg= 147.0t/s  (cold 110)
+  ctx~32768   prompt=26485  pp=  152651t/s  ttft= 0.19s  tg= 178.9t/s  (cold 123)
+  [1/4] rle              PASS  305tok 247t/s 
+  [2/4] merge_intervals  PASS  1105tok 252t/s 
+  [3/4] lru              FAIL  752tok 266t/s ['AssertionError']
+  [4/4] toposort         PASS  527tok 270t/s 
+coding: 3/4 (75%)  avg 258.5 t/s
+
+=== adapt4 : {'--adapt-every': '4'} ===
+  engine: {'expert_slots': 5340, 'expert_total': 10240, 'vram_free_mib': 1910, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 3, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=   47282t/s  ttft= 0.08s  tg= 158.1t/s  (cold 99)
+  ctx~32768   prompt=26485  pp=  156716t/s  ttft= 0.18s  tg= 148.8t/s  (cold 120)
+  [1/4] rle              PASS  390tok 218t/s 
+  [2/4] merge_intervals  PASS  683tok 236t/s 
+  [3/4] lru              FAIL  2095tok 269t/s ['AssertionError']
+  [4/4] toposort         PASS  811tok 225t/s 
+coding: 3/4 (75%)  avg 237.1 t/s
+
+=== spec12 : {'--spec': '12'} ===
+  engine: {'expert_slots': 5382, 'expert_total': 10240, 'vram_free_mib': 1818, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 12, 'lookup': 3, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=   43825t/s  ttft= 0.09s  tg= 158.4t/s  (cold 89)
+  ctx~32768   prompt=26485  pp=  149211t/s  ttft= 0.19s  tg= 166.4t/s  (cold 113)
+  [1/4] rle              PASS  382tok 217t/s 
+  [2/4] merge_intervals  PASS  830tok 256t/s 
+  [3/4] lru              FAIL  1854tok 253t/s ['AssertionError']
+  [4/4] toposort         PASS  743tok 248t/s 
+coding: 3/4 (75%)  avg 243.3 t/s
+
+=== suffix8 : {'--suffix-draft': '8'} ===
+  engine: {'expert_slots': 5346, 'expert_total': 10240, 'vram_free_mib': 1899, 'ram_experts_mib': 9214, 'kv': 'int8', 'spec': 8, 'mtp_max': 8, 'lookup': 8, 'pool_workers': 8}
+  ctx~4096    prompt=3357   pp=   44940t/s  ttft= 0.09s  tg= 152.5t/s  (cold 91)
+  ctx~32768   prompt=26485  pp=  144569t/s  ttft= 0.20s  tg= 157.6t/s  (cold 114)
+  [1/4] rle              PASS  376tok 207t/s 
+  [2/4] merge_intervals  PASS  634tok 253t/s 
+  [3/4] lru              FAIL  1688tok 221t/s ['AssertionError']
+  [4/4] toposort         PASS  758tok 233t/s 
+coding: 3/4 (75%)  avg 228.3 t/s
+
+
+| config | slots | vramfree | 4k tg | 32k tg | 4k pp | coding |
+|---|---|---|---|---|---|---|
+| base | 5307 | 1871 | 153 | 154 | 20211 | 3/4 |
+| res11 | 5314 | 1895 | 150 | 181 | 25704 | 3/4 |
+| res10 | 5374 | 1784 | 156 | 193 | 44880 | 3/4 |
+| vr1000 | 5942 | 893 | 147 | 179 | 44582 | 3/4 |
+| adapt4 | 5340 | 1910 | 158 | 149 | 47282 | 3/4 |
+| spec12 | 5382 | 1818 | 158 | 166 | 43825 | 3/4 |
+| suffix8 | 5346 | 1899 | 152 | 158 | 44940 | 3/4 |

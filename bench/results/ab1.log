@@ -1,0 +1,27 @@
+  base               2560 tok in   17.2s =  148.9 tok/s (median req 151)
+  base               2560 tok in   16.7s =  153.4 tok/s (median req 158)
+  vr1000             2560 tok in   17.1s =  149.9 tok/s (median req 156)
+  vr1000             2560 tok in   16.5s =  155.4 tok/s (median req 160)
+  res10              2560 tok in   16.8s =  152.2 tok/s (median req 156)
+  res10              2560 tok in   16.3s =  156.7 tok/s (median req 159)
+  res10vr1000        2560 tok in   16.0s =  159.5 tok/s (median req 164)
+  res10vr1000        2560 tok in   16.5s =  155.1 tok/s (median req 160)
+  ctx131             2560 tok in   16.1s =  158.9 tok/s (median req 165)
+  ctx131             2560 tok in   17.0s =  150.9 tok/s (median req 156)
+  rts3               2560 tok in   16.4s =  155.7 tok/s (median req 161)
+  rts3               2560 tok in   15.9s =  160.8 tok/s (median req 167)
+  drafter-mtp        2560 tok in   19.2s =  133.6 tok/s (median req 138)
+  drafter-mtp        2560 tok in   17.7s =  144.3 tok/s (median req 155)
+  dflash-spec16      2560 tok in   17.0s =  150.5 tok/s (median req 154)
+  dflash-spec16      2560 tok in   17.3s =  148.1 tok/s (median req 151)
+
+| config | experts VRAM | vram free | tok/s (median) | samples |
+|---|---:|---:|---:|---|
+| `base` | 5283 | 1849 | **151.1** | [148.9, 153.4] |
+| `vr1000` | 5895 | 803 | **152.7** | [149.9, 155.4] |
+| `res10` | 5317 | 1871 | **154.4** | [152.2, 156.7] |
+| `res10vr1000` | 5855 | 873 | **157.3** | [159.5, 155.1] |
+| `ctx131` | 5355 | 1873 | **154.9** | [158.9, 150.9] |
+| `rts3` | 5343 | 1797 | **158.3** | [155.7, 160.8] |
+| `drafter-mtp` | 5218 | 1996 | **138.9** | [133.6, 144.3] |
+| `dflash-spec16` | 5119 | 1946 | **149.3** | [150.5, 148.1] |
