@@ -1,0 +1,47 @@
+[
+ {
+  "slots": 1,
+  "ctx": 262144,
+  "experts": 5760,
+  "vram_free": 1075,
+  "single_tok_s": 214.2,
+  "bg_ttft_when_busy": 0.04,
+  "fg_ttft": 0.407
+ },
+ {
+  "slots": 10,
+  "ctx": 262144,
+  "experts": 4196,
+  "vram_free": 1096,
+  "single_tok_s": 43.5,
+  "bg_ttft_when_busy": 0.3,
+  "fg_ttft": 0.512
+ },
+ {
+  "slots": 10,
+  "ctx": 65536,
+  "experts": 5231,
+  "vram_free": 1051,
+  "single_tok_s": 101.2,
+  "bg_ttft_when_busy": 0.19,
+  "fg_ttft": 0.143
+ },
+ {
+  "slots": 10,
+  "ctx": 32768,
+  "experts": 5426,
+  "vram_free": 1055,
+  "single_tok_s": 84.9,
+  "bg_ttft_when_busy": 0.18,
+  "fg_ttft": 0.618
+ },
+ {
+  "slots": 10,
+  "ctx": 16384,
+  "experts": 5750,
+  "vram_free": 1066,
+  "single_tok_s": 245.3,
+  "bg_ttft_when_busy": 0.16,
+  "fg_ttft": 0.148
+ }
+]

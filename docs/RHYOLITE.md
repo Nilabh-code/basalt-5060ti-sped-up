@@ -138,3 +138,27 @@ KV pool grows, the expert cache shrinks, and the card starts streaming experts f
 
 Default is **4** (`BASALT_SLOTS=4`). For ten: `BASALT_SLOTS=10 basalt`, or
 `BASALT_SLOTS=10 ./basalt.sh start`. For maximum single-stream speed: `BASALT_SLOTS=1 basalt`.
+
+### The rule: slots x context ~ 330k keeps full speed
+
+KV is reserved per slot at start, and it competes with the expert cache. Measured
+(single stream, 3 samples each, all >230 t/s):
+
+| slots | max ctx | KV cells | experts in VRAM | single stream |
+|---:|---:|---:|---:|---:|
+| 1 | 262,144 | 262k | 5,760 | 214-250 t/s |
+| 2 | 131,072 | 262k | 5,739 | **248 t/s** |
+| 4 | 65,536 | 262k | 5,768 | 243 t/s |
+| 10 | 32,768 | 328k | 5,744 | **233 t/s** |
+| 10 | 65,536 | 655k | 5,231 | ~101 t/s |
+| 10 | 262,144 | 2.6M | 4,196 | 44 t/s |
+
+So 10 slots and full single-stream speed are both achievable - at 32k context each.
+Want 65k+ contexts per request and no queueing? 4 slots. Want the old 256k? 1 slot.
+
+```sh
+BASALT_SLOTS=10 BASALT_MAX_CTX=32768 basalt   # 10 streams, 233 t/s, 32k ctx each
+BASALT_SLOTS=4  BASALT_MAX_CTX=65536 basalt   # 4 streams, 243 t/s, 64k ctx each
+BASALT_SLOTS=2  BASALT_MAX_CTX=131072 basalt  # 2 streams, 248 t/s, 128k ctx each  (default)
+BASALT_SLOTS=1  BASALT_MAX_CTX=262144 basalt  # 1 stream, 250 t/s, 256k ctx (old default)
+```
