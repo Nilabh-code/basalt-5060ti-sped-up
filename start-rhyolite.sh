@@ -117,9 +117,11 @@ start() {
 }
 
 status() {
+  local AUTH=()
+  [ -s "$KEYFILE" ] && AUTH=(-H "Authorization: Bearer $(cat "$KEYFILE")" -H "x-api-key: $(cat "$KEYFILE")")
   echo "pack: $(cat "$PACKNAME" 2>/dev/null || echo unknown)  engine: rhyolite"
-  curl -fsS -m 3 "$URL/slots" 2>/dev/null | python3 -c 'import json,sys;d=json.load(sys.stdin);s=d[0] if isinstance(d,list) else d;print("slot: state=%s ctx_used=%s generated=%s tok_s=%.0f" % (s.get("state"),s.get("ctx_used"),s.get("generated"),s.get("tok_s") or 0))' 2>/dev/null || echo "no /slots"
-  curl -fsS -m 3 "$URL/metrics" 2>/dev/null | python3 -c '
+  curl -fsS -m 3 "${AUTH[@]}" "$URL/slots" 2>/dev/null | python3 -c 'import json,sys;d=json.load(sys.stdin);s=d[0] if isinstance(d,list) else d;print("slot: state=%s ctx_used=%s generated=%s tok_s=%.0f" % (s.get("state"),s.get("ctx_used"),s.get("generated"),s.get("tok_s") or 0))' 2>/dev/null || echo "no /slots"
+  curl -fsS -m 3 "${AUTH[@]}" "$URL/metrics" 2>/dev/null | python3 -c '
 import json,sys
 m=json.load(sys.stdin);e=m.get("engine",{});t=m.get("totals",{})
 print("model %s | ctx %s | kv %s | experts in VRAM %s/%s | vram free %s MiB" % (e.get("model"),e.get("max_context"),e.get("kv"),e.get("expert_slots"),e.get("expert_total"),e.get("vram_free_mib")))
