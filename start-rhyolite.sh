@@ -42,7 +42,7 @@ done
 EXP_TOGGLES="sat_boost=2,head_pf=24,warm_mmap=3,async_mmap_swap=1,async_res_up=1,swap_yield=1,fast_mmap_stage=1,dflash_ple_pf=1,adapt_on_prompt=1,adapt_on_short=1,seed_top=64,seed_cont_keep=0.75,seed_large_top=384,seed_large_tok=256,seed_slow_tok=64,seed_shift_th=0.10,nonblock_swap=1,pipe_swap=1,cache_v2=1,smart_admit=1,once_swaps=0,slow_decay=0.998,slow_w=0.5,cand_slow_w=0.5,prior_w=0.5,cand_prior_w=0.5,slow_admit=1.8,cand_min=1.0,swap_margin=0.5,kv_rescue=1,safe_profile_min_win=2000,dflash_graph=1,ple_async=1,dflash_nvfp4=1,dflash_cb_host=1,dflash_cb_hot=1,dflash_swiglu=1,i8_vhead=${BASALT_I8_VHEAD:-0},dflash_head_hi6=1"
 
 FLAGS=(
-  --max-context 262144 --kv int8 --max-running 1
+  --max-context "${BASALT_MAX_CTX:-262144}" --kv int8 --max-running "${BASALT_SLOTS:-4}"
   --vision dynamic
   --vram-reserve-mib 1250
   --checkpoint-pool-mib 512
@@ -52,7 +52,7 @@ FLAGS=(
   --ple-row-cache 8388608
   --conversation-cache-mib 1024 --prompt-cache-root 1024
   --resident-budget-gib 9.5
-  --exp "$EXP_TOGGLES"
+  --exp "${BASALT_EXP:-$EXP_TOGGLES}"
 )
 
 pack_path() {

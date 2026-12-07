@@ -1,0 +1,11 @@
+[
+ {
+  "slots": 1,
+  "ctx": 262144,
+  "expert_slots": 5766,
+  "vram_free": 1132,
+  "single_tok_s": 112.4,
+  "agg_10_tok_s": 2.3,
+  "start": "[server] slots    slots 1 \u00d7 up to 262144 ctx, others queue"
+ }
+]

@@ -121,3 +121,20 @@ GB/s D2D at those offsets with 0 bit errors, ~4 W idle. Verify with
 Their claimed remaining gap after OC on this workload shape: coding 283 vs our 241,
 reasoning 401 vs our 234. Part of that is their sampled default (`K=20`) and their
 `nice -10`, part is the OC.
+
+## Parallel streams (`--max-running`)
+
+The engine takes N slots. On 16 GB every extra slot reserves KV, which comes out of the
+expert cache - so parallelism is paid for in decode speed:
+
+| slots | experts in VRAM | single stream | 4 concurrent | 10 concurrent |
+|---:|---:|---:|---:|---:|
+| 1 | 5,464-5,766 | 250 t/s | queue | queue |
+| 4 | 5,042 | 210 t/s | **198 t/s aggregate** (76 each) | queue |
+| 10 | 3,765 | 110 t/s | - | 165-255 t/s aggregate |
+
+With 10 slots and a 70k-token prompt in flight, per-stream decode fell to 5-20 t/s: the
+KV pool grows, the expert cache shrinks, and the card starts streaming experts from RAM.
+
+Default is **4** (`BASALT_SLOTS=4`). For ten: `BASALT_SLOTS=10 basalt`, or
+`BASALT_SLOTS=10 ./basalt.sh start`. For maximum single-stream speed: `BASALT_SLOTS=1 basalt`.

@@ -1,0 +1,24 @@
+[
+ {
+  "concurrency": 1,
+  "wall_s": 27.2,
+  "ok": 1,
+  "failed": 0,
+  "tokens": 256,
+  "aggregate_tok_s": 9.4,
+  "per_request_tok_s": 20.7,
+  "per_request_wall_s": 27.2,
+  "errors": []
+ },
+ {
+  "concurrency": 4,
+  "wall_s": 5.2,
+  "ok": 4,
+  "failed": 0,
+  "tokens": 1024,
+  "aggregate_tok_s": 198.1,
+  "per_request_tok_s": 75.9,
+  "per_request_wall_s": 5.1,
+  "errors": []
+ }
+]
