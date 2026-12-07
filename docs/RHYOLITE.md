@@ -159,6 +159,6 @@ Want 65k+ contexts per request and no queueing? 4 slots. Want the old 256k? 1 sl
 ```sh
 BASALT_SLOTS=10 BASALT_MAX_CTX=32768 basalt   # 10 streams, 233 t/s, 32k ctx each
 BASALT_SLOTS=4  BASALT_MAX_CTX=65536 basalt   # 4 streams, 243 t/s, 64k ctx each
-BASALT_SLOTS=2  BASALT_MAX_CTX=131072 basalt  # 2 streams, 248 t/s, 128k ctx each  (default)
-BASALT_SLOTS=1  BASALT_MAX_CTX=262144 basalt  # 1 stream, 250 t/s, 256k ctx (old default)
+BASALT_SLOTS=2  BASALT_MAX_CTX=131072 basalt  # 2 streams, 248 t/s, 128k ctx each
+BASALT_SLOTS=1  BASALT_MAX_CTX=262144 basalt  # 1 stream, 250 t/s, 256k ctx  (default)
 ```
