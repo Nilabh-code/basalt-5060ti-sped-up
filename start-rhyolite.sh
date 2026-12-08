@@ -65,6 +65,21 @@ pack_path() {
 
 running() { [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; }
 
+# Keep basalt's pages in RAM instead of swap: run the engine in a dedicated
+# cgroup with swap disabled. Other apps (Brave, Hermes, ...) absorb the swap.
+pin_no_swap() {
+  local rel parent cg
+  rel="$(awk -F: '/^0::/{print $3; exit}' /proc/self/cgroup 2>/dev/null)" || return 0
+  case "$rel" in
+    */app.slice*) parent="${rel%%/app.slice*}/app.slice" ;;
+    *)            parent="$rel" ;;
+  esac
+  cg="/sys/fs/cgroup$parent/basalt-ram.scope"
+  mkdir -p "$cg" 2>/dev/null || return 0
+  echo 0 > "$cg/memory.swap.max" 2>/dev/null || true
+  echo "$$" > "$cg/cgroup.procs" 2>/dev/null || true
+}
+
 stop() {
   if running; then
     local pid; pid="$(cat "$PIDFILE")"
@@ -75,8 +90,21 @@ stop() {
   rm -f "$PIDFILE"
 }
 
+MODELS_DISK_UUID="${BASALT_MODELS_DISK_UUID:-362A70222A6FDD7D}"
+
+# The packs may live on a second drive that automounts late; mount it if the path is dead.
+ensure_models() {
+  [ -d "$BASE/models/" ] && return 0
+  [ -L "$BASE/models" ] || return 0
+  udisksctl mount -b "/dev/disk/by-uuid/$MODELS_DISK_UUID" >/dev/null 2>&1 || true
+  for _ in $(seq 30); do [ -d "$BASE/models/" ] && return 0; sleep 0.5; done
+  echo "!! model packs not reachable: mount the models drive (udisksctl mount -b /dev/disk/by-uuid/$MODELS_DISK_UUID)" >&2
+  return 1
+}
+
 start() {
   local name="${1:-official}" pack profile
+  ensure_models || exit 1
   pack="$(pack_path "$name")" || { echo "unknown pack: $name (official|uncensored)"; exit 2; }
   [ -x "$BIN" ] || { echo "rhyolite binary missing at $BIN (run ./build-rhyolite.sh)"; exit 1; }
   [ -s "$pack" ] || { echo "model pack missing at $pack"; exit 1; }
@@ -90,6 +118,7 @@ start() {
     fi
   fi
   cd "$ENGINE" || exit 1
+  pin_no_swap || true
   NET=(--host 127.0.0.1 --port "$PORT")
   if [ "$EXPOSE" = "1" ]; then
     if [ ! -s "$KEYFILE" ]; then
