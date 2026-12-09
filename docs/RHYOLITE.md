@@ -136,8 +136,15 @@ expert cache - so parallelism is paid for in decode speed:
 With 10 slots and a 70k-token prompt in flight, per-stream decode fell to 5-20 t/s: the
 KV pool grows, the expert cache shrinks, and the card starts streaming experts from RAM.
 
-Default is **4** (`BASALT_SLOTS=4`). For ten: `BASALT_SLOTS=10 basalt`, or
-`BASALT_SLOTS=10 ./basalt.sh start`. For maximum single-stream speed: `BASALT_SLOTS=1 basalt`.
+Default is **2 slots x 524,288 ctx** (`BASALT_SLOTS=2`, `BASALT_MAX_CTX=524288` — the
+start-rhyolite.sh defaults). Override per launch, e.g. `BASALT_SLOTS=10 basalt` or
+`BASALT_SLOTS=1 BASALT_MAX_CTX=262144 basalt` for max single-stream speed.
+
+> **Rhyolite caveat:** unlike stock 0.7.1 (which pre-reserves the KV pool for
+> slots x ctx at start), the fork's pool is **elastic** — boot logs `kv 0.2/11.9GiB
+> cuda0 elastic`. Cells are allocated on demand, so big slot x ctx configs no longer
+> shrink the expert cache up front; the tables below are stock-engine measurements
+> and overstate the cost. Re-measure before trusting them on the fork.
 
 ### The rule: slots x context ~ 330k keeps full speed
 
@@ -157,8 +164,9 @@ So 10 slots and full single-stream speed are both achievable - at 32k context ea
 Want 65k+ contexts per request and no queueing? 4 slots. Want the old 256k? 1 slot.
 
 ```sh
+BASALT_SLOTS=2  BASALT_MAX_CTX=524288 basalt   # 2 streams, 524k ctx each (DEFAULT)
 BASALT_SLOTS=10 BASALT_MAX_CTX=32768 basalt   # 10 streams, 233 t/s, 32k ctx each
 BASALT_SLOTS=4  BASALT_MAX_CTX=65536 basalt   # 4 streams, 243 t/s, 64k ctx each
 BASALT_SLOTS=2  BASALT_MAX_CTX=131072 basalt  # 2 streams, 248 t/s, 128k ctx each
-BASALT_SLOTS=1  BASALT_MAX_CTX=262144 basalt  # 1 stream, 250 t/s, 256k ctx  (default)
+BASALT_SLOTS=1  BASALT_MAX_CTX=262144 basalt  # 1 stream, 250 t/s, 256k ctx
 ```
