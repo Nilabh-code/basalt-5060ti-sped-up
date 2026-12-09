@@ -140,6 +140,24 @@ Default is **2 slots x 524,288 ctx** (`BASALT_SLOTS=2`, `BASALT_MAX_CTX=524288` 
 start-rhyolite.sh defaults). Override per launch, e.g. `BASALT_SLOTS=10 basalt` or
 `BASALT_SLOTS=1 BASALT_MAX_CTX=262144 basalt` for max single-stream speed.
 
+**Memory/tier defaults (Dec 9):** `--resident-budget-gib 10` + `--vram-reserve-mib 1000`
+(the RESULTS.md `res10vr1000` combo, +4% decode, ~5,300-5,900 expert slots idle).
+Knobs: `BASALT_RESIDENT_GIB`, `BASALT_VRAM_RESERVE_MIB`. Measured A/B on this box:
+
+| resident | RAM tier | SSD tier (placement) | small-ctx decode | 110k-ctx decode | hit rate |
+|---:|---:|---:|---:|---:|---:|
+| 10 GiB (default) | ~10.2 GiB | ~0-3% | **161 tok/s** | 109-134 tok/s | 0.86-0.91 |
+| 6 GiB (`BASALT_RESIDENT_GIB=6`) | 6.3 GiB | ~15%, **0 SSD reads** | 117-129 tok/s | ~114 tok/s | 0.89-0.93 |
+
+res6 = the "NVMe-offload" shape (cold experts parked on SSD, never read during decode)
+and frees ~4 GiB of system RAM, at ~20% small-ctx decode cost. Pick per workload.
+
+> **Dashboard legend ≠ placement:** the EXPERTS hex-map percentages (e.g. "VRAM 98.4%")
+> are where the *last request's routed lookups* were served from, not where experts live.
+> On 16 GB the expert set (~24 GiB NVFP4) caps placement at ~50-58% (`expert_slots_primary`
+> 5,960/10,240); 97-98% lookup hits happen at small contexts, where KV barely competes
+> for VRAM. At 110k+ token agentic contexts, expect 86-93% hits and 109-134 tok/s.
+
 > **Rhyolite caveat:** unlike stock 0.7.1 (which pre-reserves the KV pool for
 > slots x ctx at start), the fork's pool is **elastic** — boot logs `kv 0.2/11.9GiB
 > cuda0 elastic`. Cells are allocated on demand, so big slot x ctx configs no longer

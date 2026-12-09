@@ -44,14 +44,14 @@ EXP_TOGGLES="sat_boost=2,head_pf=24,warm_mmap=3,async_mmap_swap=1,async_res_up=1
 FLAGS=(
   --max-context "${BASALT_MAX_CTX:-524288}" --kv int8 --max-running "${BASALT_SLOTS:-2}"
   --vision dynamic
-  --vram-reserve-mib 1250
+  --vram-reserve-mib "${BASALT_VRAM_RESERVE_MIB:-1000}"
   --checkpoint-pool-mib 512
   --pool-workers 9 --prefill-cpu-share 0.45
   --adapt-every 1 --adapt-swaps 20 --adapt-decay 0.95
   --short-read 256
   --ple-row-cache 8388608
   --conversation-cache-mib 1024 --prompt-cache-root 1024
-  --resident-budget-gib 9.5
+  --resident-budget-gib "${BASALT_RESIDENT_GIB:-10}"
   --exp "${BASALT_EXP:-$EXP_TOGGLES}"
 )
 
